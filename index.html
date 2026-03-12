@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Profesional: Plataforma de Hotel Tokenizado Timeshare - Gran Tíbet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap');
+        :root {
+            --dark-bg: #121212;
+            --light-bg: #1e1e1e;
+            --primary-neon: #00e676; /* Green Neon */
+            --secondary-neon: #00b0ff; /* Blue Neon */
+            --text-color: #e0e0e0;
+            --accent-color: #ffc107; /* Gold/Amber */
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: var(--light-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-neon);
+            box-shadow: 0 4px 20px rgba(0, 230, 118, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,230,118,0.1) 0%, rgba(0,0,0,0) 70%);
+            transform: rotate(45deg);
+            animation: pulse-glow 15s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { transform: scale(1) rotate(45deg); opacity: 0.5; }
+            100% { transform: scale(1.2) rotate(45deg); opacity: 0.8; }
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5em;
+            color: var(--primary-neon);
+            text-shadow: 0 0 15px var(--primary-neon), 0 0 25px var(--primary-neon);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--secondary-neon);
+            font-size: 2em;
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px var(--secondary-neon);
+        }
+        h3 {
+            color: var(--accent-color);
+            font-size: 1.5em;
+            margin-top: 30px;
+            border-bottom: 1px dashed rgba(255, 193, 7, 0.3);
+            padding-bottom: 10px;
+        }
+        p, li {
+            margin-bottom: 15px;
+        }
+        .section {
+            background-color: var(--light-bg);
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 176, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .highlight-box {
+            background-color: rgba(0, 176, 255, 0.05);
+            border-left: 5px solid var(--secondary-neon);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .key-value {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dotted rgba(224, 224, 224, 0.2);
+        }
+        .key-value:last-child {
+            border-bottom: none;
+        }
+        .key {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        .value {
+            color: var(--text-color);
+        }
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        .image-item {
+            background-color: var(--dark-bg);
+            border: 2px solid var(--primary-neon);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.3), 0 0 20px rgba(0, 230, 118, 0.1);
+            transition: transform 0.3s ease-in-out;
+            width: 100%;
+            max-width: 500px;
+        }
+        .image-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 20px var(--primary-neon), 0 0 30px rgba(0, 230, 118, 0.2);
+        }
+        .image-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 1px solid var(--primary-neon);
+        }
+        .image-caption {
+            padding: 15px;
+            font-size: 0.9em;
+            color: var(--text-color);
+            background-color: rgba(0, 230, 118, 0.05);
+            text-align: center;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 176, 255, 0.2);
+            border: 2px solid var(--secondary-neon);
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-neon);
+            color: var(--dark-bg);
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+        .cta-button:hover {
+            background-color: #00ff80;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 20px #00ff80, 0 0 30px rgba(0, 255, 128, 0.5);
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            background-color: var(--light-bg);
+            border-top: 2px solid var(--primary-neon);
+            box-shadow: 0 -4px 20px rgba(0, 230, 118, 0.2);
+            font-size: 0.9em;
+            color: rgba(224, 224, 224, 0.7);
+        }
+        .signature {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-color);
+            font-size: 1.1em;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+        .qr-code {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--dark-bg);
+            border: 1px solid var(--primary-neon);
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .qr-code img {
+            width: 150px;
+            height: 150px;
+            display: block;
+        }
+        .plan-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .plan-table th, .plan-table td {
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .plan-table th {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        .plan-table tr:nth-child(even) {
+            background-color: rgba(0, 176, 255, 0.03);
+        }
+        .plan-table td {
+            color: var(--text-color);
+        }
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dotted rgba(224, 224, 224, 0.1);
+        }
+        .cost-item:last-child {
+            border-bottom: none;
+        }
+        .cost-label {
+            font-weight: 400;
+            color: var(--text-color);
+        }
+        .cost-value {
+            font-weight: 600;
+            color: var(--primary-neon);
+        }
+        .total-cost {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 2px solid var(--accent-color);
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Propuesta Profesional: Plataforma de Hotel Tokenizado Timeshare</h1>
+            <p>Gran Tíbet: Innovación, Blockchain y Experiencias Exclusivas</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>Estimados Directores de Gran Tíbet,</h2>
+            <p><strong>Fecha: 12 de marzo de 2026</strong></p>
+            <p>La presente propuesta describe el plan de desarrollo técnico y económico para la implementación de la plataforma de Hotel Tokenizado Timeshare "Gran Tíbet". Nuestro enfoque se centra en una colaboración estratégica con su equipo de desarrollo (Front-end y Back-end), optimizando recursos y capitalizando la experiencia interna, mientras nos encargamos de las capas más especializadas y críticas como Blockchain, Smart Contracts e Integraciones.</p>
+        </section>
+
+        <section class="section">
+            <h3>2. Resumen del Proyecto (Plataforma Gran Tíbet)</h3>
+            <p>La plataforma es un sistema web responsive diseñado para la inversión en hoteles eco-wellness, facilitada por security tokens fungibles basados en tecnología blockchain. Sus funcionalidades clave incluyen:</p>
+            <ul>
+                <li><strong>Inversión Tokenizada:</strong> Mediante tokens fungibles asociados a hoteles y temporadas.</li>
+                <li><strong>Membresía Timeshare:</strong> Cada token confiere 14 noches/año por token.</li>
+                <li><strong>Marketplace Secundario:</strong> Para el intercambio de tokens entre holders.</li>
+                <li><strong>Gobernanza DAO Limitada:</strong> Participación de los holders en decisiones clave.</li>
+                <li><strong>Métricas de Carbono/Conservación:</strong> Integración de datos de sostenibilidad.</li>
+            </ul>
+            <p>La arquitectura inicial se concibe para un hotel, con capacidad de escalar a 4-5 propiedades. Las acciones financieras críticas serán ejecutadas por un Fideicomiso externo, con la plataforma encargada del registro y auditoría de dichas acciones.</p>
+        </section>
+
+        <section class="section">
+            <h3>3. Principios Rectores del Stack Tecnológico</h3>
+            <p>Las decisiones tecnológicas se han guiado por las siguientes prioridades:</p>
+            <ul>
+                <li><strong>Costo de Desarrollo y Mantenimiento:</strong> Preferencia por herramientas open-source maduras y grandes ecosistemas.</li>
+                <li><strong>Velocidad de Desarrollo:</strong> Utilización de frameworks y convenciones establecidas para agilizar la entrega.</li>
+                <li><strong>Escalabilidad a Largo Plazo:</strong> Capacidad de expansión multi-hotel sin rediseño arquitectónico.</li>
+                <li><strong>Facilidad para Encontrar Desarrolladores:</strong> Adopción de tecnologías con amplia presencia en el mercado.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h3>4. Stack Tecnológico Propuesto (Colaborativo)</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="./grantibet_img1.jpg" alt="Arquitectura tecnológica futurista">
+                    <div class="image-caption">Arquitectura tecnológica futurista: Ecosistema empresarial ágil e inteligente.</div>
+                </div>
+                <div class="image-item">
+                    <img src="./grantibet_img2.jpg" alt="Cripto-minería verde con tecnología de vanguardia">
+                    <div class="image-caption">Infraestructura de vanguardia para eficiencia energética y sostenibilidad.</div>
+                </div>
+            </div>
+            <p>El stack se alinea con el documento proporcionado, ajustado para una colaboración eficiente con su equipo de desarrollo.</p>
+            <ul>
+                <li><strong>Frontend:</strong> Next.js 14 (React) para web responsive, Tailwind CSS para estilos, Zustand/React Query para gestión de estado, wagmi + viem para interacción Web3, y Privy SDK para Embedded Wallets. Despliegue en Vercel.</li>
+                <li><strong>Backend:</strong> NestJS (Node.js) modular, Prisma como ORM, PostgreSQL como base de datos principal, Redis para caché/sesiones/colas (Bull). Autenticación JWT via Privy. Despliegue en Railway/Render con Docker.</li>
+                <li><strong>Blockchain:</strong> Polygon (EVM), utilizando Amoy Testnet para desarrollo y QA.</li>
+                <li><strong>Smart Contracts:</strong> Desarrollados en Solidity y probados con Foundry. Tokens ERC-20 fungibles con restricciones KYC.</li>
+                <li><strong>Indexer on-chain:</strong> The Graph o Alchemy SDK (a definir por el equipo de blockchain según experiencia).</li>
+                <li><strong>Wallets Usuarios:</strong> Privy (embedded) para una experiencia de usuario fluida (email/OTP, gas cubierto por relayer).</li>
+                <li><strong>Wallets Admins:</strong> MetaMask / Cold Wallet (no-custodial para HotelCo y Trustee).</li>
+                <li><strong>Relayer / Gas:</strong> Privy (nativo) preferido; Gelato como alternativa para meta-transactions.</li>
+                <li><strong>KYC / AML:</strong> Integración con Pibisi.</li>
+                <li><strong>Pagos Fiat (entrada):</strong> Integración con un proveedor a definir, compatible con Ecuador.</li>
+                <li><strong>Flujos On/Off-Ramp:</strong> Definición e integración con el Fideicomiso.</li>
+                <li><strong>Notificaciones:</strong> Resend para email, OneSignal para push web.</li>
+                <li><strong>Almacenamiento:</strong> Google Cloud Storage para documentos.</li>
+                <li><strong>Infraestructura y Orquestación:</strong> Vercel (Frontend), Railway/Render (Backend), Docker (contenedores).</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h3>5. Plan de Desarrollo Detallado y Duración</h3>
+            <p>El plan se estructura en fases, hitos y duraciones estimadas, enfocándose en las responsabilidades de nuestro equipo (Arquitectura Blockchain, Smart Contracts, Integraciones Críticas, Seguridad y Coordinación) dada la participación de su equipo de Front-end y Back-end.</p>
+            <table class="plan-table">
+                <thead>
+                    <tr>
+                        <th>Fase</th>
+                        <th>Hitos Clave</th>
+                        <th>Duración Estimada</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fase 1: Descubrimiento y Arquitectura Detallada</strong></td>
+                        <td>
+                            <ul>
+                                <li>Taller de Inicio y Comprensión de Requisitos.</li>
+                                <li>Diseño Detallado de Arquitectura de Smart Contracts y Blockchain.</li>
+                                <li>Definición de Interacción Frontend-Backend-Blockchain.</li>
+                                <li>Planificación de Integraciones Clave (KYC, Pagos, Notificaciones).</li>
+                            </ul>
+                            Entregables: Documento de Arquitectura de Smart Contracts, Diagramas de Flujo, Plan de Integraciones.
+                        </td>
+                        <td>2 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fase 2: Desarrollo de Smart Contracts y Auditoría</strong></td>
+                        <td>
+                            <ul>
+                                <li>Desarrollo de Smart Contracts (ERC-20, lógica de Timeshare, DAO limitada).</li>
+                                <li>Pruebas Unitarias y de Integración con Foundry.</li>
+                                <li>Auditoría de Seguridad Externa de Smart Contracts (crucial).</li>
+                                <li>Despliegue en Testnet (Polygon Amoy).</li>
+                            </ul>
+                            Entregables: Código de Smart Contracts auditado, Reporte de Auditoría, Contratos desplegados en Testnet.
+                        </td>
+                        <td>6 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fase 3: Integraciones Core y Servicios Blockchain</strong></td>
+                        <td>
+                            <ul>
+                                <li>Implementación del Indexer on-chain (The Graph/Alchemy).</li>
+                                <li>Integración completa de Privy SDK (wallets, autenticación, relayer).</li>
+                                <li>Integración con Pibisi (KYC/AML).</li>
+                            </ul>
+                            Entregables: Funcionalidad de Indexer activa, Wallets y Autenticación de usuarios finalizadas, KYC/AML integrado.
+                        </td>
+                        <td>4 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fase 4: Integración de Pagos y Flujos Financieros</strong></td>
+                        <td>
+                            <ul>
+                                <li>Integración de pasarela de pagos Fiat (entrada).</li>
+                                <li>Definición e implementación de la interacción con el Fideicomiso para On/Off-Ramp.</li>
+                            </ul>
+                            Entregables: Pasarela de pagos funcional, Pruebas de integración de flujos financieros.
+                        </td>
+                        <td>3 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fase 5: QA Integral y Preparación para Producción</strong></td>
+                        <td>
+                            <ul>
+                                <li>Pruebas End-to-End de la Plataforma (FE, BE, Blockchain, Integraciones).</li>
+                                <li>Pruebas de Seguridad y Rendimiento.</li>
+                                <li>Configuración de Entornos de Producción y Monitoreo.</li>
+                                <li>Preparación para Despliegue en Mainnet.</li>
+                            </ul>
+                            Entregables: Plan de QA, Reportes de Pruebas, Configuración de Producción.
+                        </td>
+                        <td>3 semanas</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Duración Total Estimada del Proyecto: Aproximadamente <strong>18 semanas (4.5 meses)</strong> de trabajo.</p>
+        </section>
+
+        <section class="section">
+            <h3>6. Análisis de Costos y Oferta Económica (46,000 USD)</h3>
+            <p>Considerando que su equipo interno asumirá el desarrollo completo del Front-end y Back-end, nuestra oferta de <strong>46,000 USD</strong> se enfoca en las siguientes áreas de alta especialización y coordinación:</p>
+            <div class="highlight-box">
+                <div class="cost-item"><span class="cost-label">Arquitectura Detallada y Planificación:</span><span class="cost-value">$6,000 USD</span></div>
+                <div class="cost-item"><span class="cost-label">Desarrollo de Smart Contracts (Solidity):</span><span class="cost-value">$12,000 USD</span></div>
+                <div class="cost-item"><span class="cost-label">Pruebas Exhaustivas de Smart Contracts (Foundry):</span><span class="cost-value">$4,000 USD</span></div>
+                <div class="cost-item"><span class="cost-label">Integración Blockchain Core (Indexer, Privy, Relayer):</span><span class="cost-value">$8,000 USD</span></div>
+                <div class="cost-item"><span class="cost-label">Integración KYC/AML (Pibisi):</span><span class="cost-value">$5,000 USD</span></div>
+                <div class="cost-item"><span class="cost-label">Asesoría y Definición de Pagos Fiat / On/Off-Ramps:</span><span class="cost-value">$3,000 USD</span></div>
+                <div class="cost-item"><span class="cost-label">Coordinación y Soporte al Equipo FE/BE del Cliente:</span><span class="cost-value">$5,000 USD</span></div>
+                <div class="cost-item"><span class="cost-label">Gestión de Proyecto y QA de Integraciones:</span><span class="cost-value">$3,000 USD</span></div>
+                <div class="total-cost"><span>Total Oferta:</span><span>$46,000 USD</span></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3>7. Costos Ocultos y Consideraciones Adicionales</h3>
+            <p>Es fundamental tener en cuenta los siguientes costos adicionales que no están incluidos en esta propuesta y que deberán ser gestionados por el cliente o su equipo, o serán parte de futuras fases:</p>
+            <ul>
+                <li><strong>Auditoría Externa de Smart Contracts:</strong> Altamente recomendada y crítica para la seguridad (costo puede variar desde $10,000 USD hasta $50,000+ USD). Esta propuesta incluye la coordinación, pero no el costo directo.</li>
+                <li><strong>Fees de Gas en Mainnet:</strong> Las transacciones en Mainnet con Smart Contracts generarán costos, aunque Polygon tiene fees bajos. Privy ayuda a mitigarlos con relayers.</li>
+                <li><strong>Costos de Infraestructura (Cloud):</strong> Vercel, Railway/Render, Google Cloud Storage, PostgreSQL, Redis (costos recurrentes mensuales/anuales).</li>
+                <li><strong>Licencias y Suscripciones de Servicios:</strong> Pibisi (KYC/AML), Resend (emails), OneSignal (push), Privy (límites de uso).</li>
+                <li><strong>Mantenimiento y Actualizaciones:</strong> Costos post-lanzamiento para el mantenimiento continuo del software, actualizaciones de librerías y contratos.</li>
+                <li><strong>Certificaciones Legales y Regulatorias:</strong> Costos asociados a la obtención de permisos y cumplimiento con las regulaciones de security tokens.</li>
+                <li><strong>Desarrollo de Features Adicionales:</strong> Cualquier funcionalidad que no esté en el alcance actual y se desee implementar en el futuro.</li>
+                <li><strong>Marketing y Adquisición de Usuarios:</strong> Costos para la promoción y crecimiento de la plataforma.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h3>8. Modelo de Colaboración</h3>
+            <p>Trabajaremos de forma cercana con su equipo de Front-end y Back-end, proporcionando la arquitectura, APIs definidas, especificaciones de contratos, y soporte técnico continuo para asegurar una integración fluida y un desarrollo coherente.</p>
+            <ul>
+                <li><strong>Comunicaciones:</strong> Reuniones semanales de seguimiento, canales de comunicación directa.</li>
+                <li><strong>Gestión de Código:</strong> Uso de repositorios Git compartidos (ej. GitHub) con flujos de trabajo claros.</li>
+                <li><strong>Documentación:</strong> APIs bien documentadas y guías de integración.</li>
+            </ul>
+        </section>
+
+        <section class="cta-section">
+            <h2>¡Conversemos y Construyamos el Futuro de Gran Tíbet Juntos!</h2>
+            <p>Esta propuesta detalla un camino claro y colaborativo para el desarrollo de la Plataforma Gran Tíbet, optimizando la inversión al capitalizar las fortalezas de su equipo interno. Estamos listos para iniciar la fase de Descubrimiento y Arquitectura Detallada para sentar las bases de este proyecto innovador.</p>
+            <p>A la espera de su valiosa retroalimentación para avanzar. Esta propuesta es una estimación y puede ajustarse tras un análisis más profundo en la fase de descubrimiento. Los costos ocultos son estimaciones y pueden variar.</p>
+            <a href="https://wa.me/593999793094?text=Hola%20Felipe,%20me%20interesa%20la%20propuesta%20de%20Plataforma%20de%20Hotel%20Tokenizado%20Timeshare%20para%20Gran%20Tíbet.%20Quisiera%20agendar%20una%20reunión%20para%20discutir%20los%20detalles." target="_blank" class="cta-button">Contáctame por WhatsApp</a>
+            <div class="qr-code">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/593999793094?text=Hola%20Felipe,%20me%20interesa%20la%20propuesta%20de%20Plataforma%20de%20Hotel%20Tokenizado%20Timeshare%20para%20Gran%20Tíbet.%20Quisiera%20agendar%20una%20reunión%20para%20discutir%20los%20detalles." alt="QR Code WhatsApp Felipe Salgado">
+                <div class="image-caption">Escanea para contactar a Felipe Salgado</div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Con mis mejores deseos,</p>
+            <p class="signature">Felipe Salgado</p>
+            <p>Orquestador Tecnológico</p>
+            <p>2026</p>
+        </div>
+    </footer>
+</body>
+</html>
